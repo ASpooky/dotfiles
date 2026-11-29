@@ -1,6 +1,11 @@
 # Locally installed tools; keep PATH entries unique.
 typeset -U path
 path=("$HOME/.local/bin" $path)
+# WSL: keep Rancher Desktop's Linux tools (inherited via the Windows PATH) from
+# shadowing the distro's Docker, e.g. its secretservice credential helper.
+if [[ -n "$WSL_DISTRO_NAME" ]]; then
+  path=(${path:#*/Rancher Desktop/*})
+fi
 export PATH
 
 HISTFILE="$HOME/.zsh_history"
